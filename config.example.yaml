@@ -1,0 +1,62 @@
+port: 3000
+host: 0.0.0.0
+logLevel: info
+defaultStrategy: cheapest
+
+apiKeys:
+  sk-omniroute-demo-key:
+    rateLimit:
+      requestsPerMinute: 60
+      requestsPerDay: 1000
+
+providers:
+  - name: openai
+    enabled: true
+    # apiKey: sk-... (or set OPENAI_API_KEY env var)
+    models:
+      - id: gpt-4o
+        costPer1kInput: 0.005
+        costPer1kOutput: 0.015
+        latencyMs: 800
+        qualityScore: 95
+      - id: gpt-4o-mini
+        costPer1kInput: 0.00015
+        costPer1kOutput: 0.0006
+        latencyMs: 400
+        qualityScore: 80
+
+  - name: anthropic
+    enabled: true
+    # apiKey: sk-ant-... (or set ANTHROPIC_API_KEY env var)
+    models:
+      - id: claude-sonnet-4-20250514
+        costPer1kInput: 0.003
+        costPer1kOutput: 0.015
+        latencyMs: 600
+        qualityScore: 93
+
+  - name: google
+    enabled: false
+    # apiKey: ... (or set GOOGLE_API_KEY env var)
+    models:
+      - id: gemini-2.0-flash
+        costPer1kInput: 0.0001
+        costPer1kOutput: 0.0004
+        latencyMs: 500
+        qualityScore: 82
+
+  - name: ollama
+    enabled: false
+    baseUrl: http://localhost:11434
+    models:
+      - id: llama3
+        costPer1kInput: 0
+        costPer1kOutput: 0
+        latencyMs: 2000
+        qualityScore: 70
+
+fallbackOrder:
+  - openai
+  - anthropic
+  - google
+  - ollama
